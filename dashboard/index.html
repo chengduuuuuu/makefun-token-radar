@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Token Radar / 02</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#">◉ TOKEN RADAR <b>/ 02</b></a>
+    <div id="asof" class="asof"></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">ONCHAIN RESEARCH / SNAPSHOT RADAR</p>
+        <h1>Find the signal<br><em>before the symbol.</em></h1>
+        <p class="lede">A transparent screen for protocols whose records show no token. Implied values are model estimates from reported TVL, category, growth, maturity and chain breadth—not market prices or predictions of a token launch.</p>
+      </div>
+      <aside class="facts">
+        <div><small>WATCHLIST</small><strong id="watchCount">—</strong></div>
+        <div><small>BOARD ROWS</small><strong id="boardCount">—</strong></div>
+        <div><small>EARLY RADAR</small><strong id="earlyCount">—</strong></div>
+        <div><small>LIVE SET ASIDE</small><strong id="liveCount">—</strong></div>
+      </aside>
+    </section>
+    <section class="toolbar">
+      <div class="tabs">
+        <button class="tab active" data-view="board">PRE-TOKEN <span id="preTabCount"></span></button>
+        <button class="tab" data-view="live">LIVE TOKENS <span id="liveTabCount"></span></button>
+      </div>
+      <div class="filters">
+        <input id="search" placeholder="Search protocols…" aria-label="Search protocols">
+        <select id="category"><option value="">All categories</option></select>
+        <button id="modelToggle" class="ghost">MODEL NOTES +</button>
+      </div>
+    </section>
+    <div id="filterStatus" class="filter-status" aria-live="polite"></div>
+    <section id="modelPanel" class="model hidden">
+      <div>
+        <h2>How the estimate works</h2>
+        <p>Implied value = rounded effective TVL × category multiple × growth × maturity × chain breadth. The same equation scores every row.</p>
+        <p>TVL above $1B is damped with exponent 0.85. Growth is clamped to −60%…120%, weighted by 0.5; maturity runs from 0.6 to 1.0 over 1,095 days (unknown age uses 365); each additional chain adds 2%, capped at four.</p>
+        <p id="categoryMap"></p>
+        <p>Radar score weights: implied value 55%, growth 20%, maturity 15%, chain breadth 10%. The implied-value score component uses log10 $1M–$3.16B (6–9.5).</p>
+        <p>Pool scenario: 10% for derivatives, DEXs and prediction markets; 8% for curators, allocators, RWA and yield; 6% otherwise. These are illustrative shares, not announced allocations.</p>
+      </div>
+    </section>
+    <section class="table-wrap">
+      <table>
+        <thead><tr>
+          <th data-sort="rank">#</th><th data-sort="name">PROTOCOL</th>
+          <th data-sort="tvl_usd">TVL</th><th data-sort="change_7d">7D</th>
+          <th data-sort="age_days">AGE</th><th data-sort="implied_value_usd">IMPLIED VALUE</th>
+          <th data-sort="radar_score">SCORE</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" class="empty hidden">No protocols match these filters.</div>
+    </section>
+    <footer>MODEL RADAR-2 <span>SNAPSHOT <b id="footDate"></b></span><span>ESTIMATES · VERIFY BEFORE ACTING</span></footer>
+  </main>
+  <dialog id="detail">
+    <button class="close" aria-label="Close">×</button>
+    <div id="detailBody"></div>
+  </dialog>
+  <script src="../data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
